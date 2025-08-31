@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI Image Enhancer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      display: inline-block;
+    }
+    input[type="file"] {
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #007bff;
+      border: none;
+      color: white;
+      border-radius: 8px;
+    }
+    #ads {
+      margin: 20px 0;
+      padding: 15px;
+      background: #eaeaea;
+      border: 1px dashed #999;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+    #result {
+      margin-top: 20px;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🚀 Free AI Image Enhancer</h2>
+    <p>Upload your image and let AI enhance it for free!</p>
+    <input type="file" id="upload" accept="image/*"><br>
+    <button onclick="enhanceImage()">Enhance Image</button>
+
+    <!-- Ads Section -->
+    <div id="ads">[Your Ad will show here while image is enhancing]</div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    async function enhanceImage() {
+      const fileInput = document.getElementById('upload');
+      if (!fileInput.files[0]) {
+        alert("Please upload an image first!");
+        return;
+      }
+
+      document.getElementById("ads").innerHTML = "⏳ Please wait... Ads running while image is enhancing...";
+      document.getElementById("result").innerHTML = "";
+
+      // Convert image to base64
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const base64Image = reader.result;
+
+        try {
+          // Example: calling external AI API (replace with actual service)
+          const response = await fetch("https://api.deepai.org/api/torch-srgan", {
+            method: "POST",
+            headers: {
+              "Api-Key": "quickstart-API-KEY"  // Replace with real API key
+            },
+            body: new FormData().append("image", file)
+          });
+
+          const result = await response.json();
+          document.getElementById("ads").innerHTML = "✅ Enhancement completed! (Ad finished)";
+          document.getElementById("result").innerHTML = `
+            <h3>Enhanced Image:</h3>
+            <img src="${result.output_url}" alt="Enhanced Image">
+            <br><a href="${result.output_url}" download><button>Download Free</button></a>
+          `;
+        } catch (error) {
+          console.error(error);
+          document.getElementById("ads").innerHTML = "❌ Error in enhancing. Please try again.";
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
